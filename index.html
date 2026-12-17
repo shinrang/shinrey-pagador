@@ -1,0 +1,618 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Shinrey B. Pagador | Aspiring Network Support Technician</title>
+    <style>/* ===== Global ===== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 24px;
+}
+
+body {
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 16px;
+  line-height: 1.6;
+  color: #222;
+  background: #f5f6f7;
+}
+
+/* ===== Hero and top navigation ===== */
+.hero {
+  position: relative;
+  min-height: 570px;
+  color: #fff;
+  background-image: linear-gradient(90deg, rgba(4, 18, 25, .88), rgba(4, 18, 25, .48)), url("backgroundimgs.jpg");
+  background-size: cover;
+  background-position: center 45%;
+  display: flex;
+  flex-direction: column;
+}
+
+.topbar {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  min-height: 78px;
+  padding: 16px max(5vw, 24px);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  background: rgba(5, 19, 26, .78);
+  border-bottom: 1px solid rgba(255, 255, 255, .12);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+.brand {
+  color: #fff;
+  text-decoration: none;
+  font-size: 21px;
+  font-weight: 700;
+  letter-spacing: .2px;
+  white-space: nowrap;
+}
+
+nav {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 25px;
+  flex-wrap: wrap;
+}
+
+nav a {
+  position: relative;
+  color: #f4f7f8;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 600;
+  padding: 7px 0;
+  transition: color .2s ease;
+}
+
+nav a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 0;
+  height: 2px;
+  background: #54d2d0;
+  transition: width .35s ease;
+}
+
+nav a:hover,
+nav a:focus {
+  color: #54d2d0;
+}
+
+nav a:hover::after,
+nav a:focus::after {
+  width: 100%;
+}
+
+.hero-content {
+  width: min(1100px, 90%);
+  margin: auto;
+  padding: 95px 0 110px;
+  position: relative;
+  z-index: 1;
+}
+
+.hero-kicker {
+  color: #b8dfe0;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  margin-bottom: 14px;
+}
+
+.hero-content h1 {
+  font-size: clamp(38px, 5vw, 62px);
+  line-height: 1.12;
+  margin-bottom: 10px;
+}
+
+.tagline {
+  color: #e2eeee;
+  font-size: clamp(18px, 2.2vw, 24px);
+  margin-bottom: 28px;
+}
+
+.hero-button {
+  display: inline-block;
+  padding: 12px 25px;
+  border-radius: 30px;
+  background: #16a6a5;
+  color: #fff;
+  text-decoration: none;
+  font-weight: 700;
+  transition: background .3s ease, transform .3s ease, box-shadow .3s ease;
+}
+
+/* Button hover */
+.hero-button:hover {
+  background: #1bc0be;
+  transform: translateY(-2px) scale(1.06);
+  box-shadow: 0 0 15px rgba(22, 166, 165, .8), 0 0 35px rgba(22, 166, 165, .45);
+}
+
+/* ===== Main content ===== */
+main {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 38px 20px 48px;
+}
+
+section {
+  background: #fff;
+  border: 1px solid #e0e5e8;
+  border-radius: 10px;
+  padding: 26px 30px;
+  margin-bottom: 22px;
+  box-shadow: 0 5px 18px rgba(16, 39, 50, .04);
+  scroll-margin-top: 20px;
+  transition: transform .3s ease, box-shadow .3s ease, border-color .3s ease;
+}
+
+section:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 24px rgba(16, 39, 50, .10);
+  border-color: #b9dcde;
+}
+
+h2 {
+  position: relative;
+  font-size: 22px;
+  color: #176b78;
+  border-bottom: 2px solid #d5ebec;
+  padding-bottom: 8px;
+  margin-bottom: 16px;
+}
+
+h2::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -2px;
+  width: 70px;
+  height: 2px;
+  background: linear-gradient(to right, #16a6a5, #176b78);
+}
+
+h3 {
+  font-size: 16px;
+  color: #222;
+  margin-bottom: 3px;
+}
+
+p {
+  margin-bottom: 8px;
+}
+
+a {
+  color: #176b78;
+}
+
+.detail {
+  color: #555;
+  font-size: 15px;
+}
+
+.entry {
+  margin-bottom: 14px;
+}
+
+.entry:last-child {
+  margin-bottom: 0;
+}
+
+.skills-list {
+  list-style: none;
+}
+
+.skills-list li {
+  background: #eef6f7;
+  border-left: 4px solid #168b91;
+  padding: 8px 12px;
+  margin-bottom: 8px;
+  border-radius: 0 4px 4px 0;
+  transition: transform .3s ease, background .3s ease, border-color .3s ease;
+}
+
+
+.skills-list li:hover {
+  transform: translateX(8px);
+  background: #e0f0f2;
+  border-left-color: #16a6a5;
+}
+
+/* ===== Portfolio project cards ===== */
+.portfolio-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+  align-items: stretch;
+}
+
+.portfolio-card {
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid #e0e5e8;
+  border-radius: 10px;
+  background: #fff;
+  display: flex;
+  flex-direction: column;
+  transition: transform .3s ease, box-shadow .3s ease, border-color .3s ease;
+}
+
+/* Cards lift up on hover */
+.portfolio-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 20px rgba(16, 39, 50, .18);
+  border-color: #16a6a5;
+}
+
+.portfolio-image {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  background: #eef3f8;
+  padding: 12px;
+}
+
+.website-image {
+  aspect-ratio: 16 / 9;
+}
+
+.website-image img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  border-radius: 5px;
+  transition: transform .4s ease;
+}
+
+.app-image {
+  height: 340px;
+  background: #f7f4ec;
+}
+
+.app-image img {
+  display: block;
+  height: 100%;
+  max-width: 100%;
+  width: auto;
+  object-fit: contain;
+  border-radius: 8px;
+  transition: transform .4s ease;
+}
+
+
+.portfolio-card:hover .portfolio-image img {
+  transform: scale(1.04);
+}
+
+.portfolio-content {
+  padding: 18px;
+  flex: 1;
+}
+
+.portfolio-content h3 {
+  margin-bottom: 8px;
+}
+
+.portfolio-content p:last-child {
+  margin-bottom: 0;
+}
+
+/* ===== Contact and footer ===== */
+.btn,
+.download-btn {
+  display: inline-block;
+  background: #176b78;
+  color: #fff;
+  text-decoration: none;
+  padding: 10px 22px;
+  border-radius: 6px;
+  font-weight: bold;
+  margin-top: 8px;
+  transition: background .3s ease, transform .3s ease, box-shadow .3s ease;
+}
+
+.btn:hover,
+.download-btn:hover {
+  background: #104d57;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 14px rgba(23, 107, 120, .35);
+}
+
+/* Running underline for the email link in Contact */
+#contact p a:not(.btn) {
+  position: relative;
+  text-decoration: none;
+}
+
+#contact p a:not(.btn)::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -2px;
+  width: 0;
+  height: 2px;
+  background: #16a6a5;
+  transition: width .35s ease;
+}
+
+#contact p a:not(.btn):hover::after {
+  width: 100%;
+}
+
+footer {
+  background: #102a32;
+  color: #cbd6d9;
+  text-align: center;
+  padding: 16px;
+  font-size: 13px;
+}
+
+/* ===== Animations ===== */
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slide-down {
+  from {
+    opacity: 0;
+    transform: translateY(-100%);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes reveal {
+  from {
+    opacity: 0;
+    transform: translateY(40px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Top bar slides down when the page opens */
+.topbar {
+  animation: slide-down .8s ease-out backwards;
+}
+
+/* Hero text appears one piece at a time */
+.hero-kicker {
+  animation: fade-up .9s ease-out .2s backwards;
+}
+
+.hero-content h1 {
+  animation: fade-up .9s ease-out .4s backwards;
+}
+
+.tagline {
+  animation: fade-up .9s ease-out .6s backwards;
+}
+
+.hero-button {
+  animation: fade-up .9s ease-out .8s backwards;
+}
+
+/* Sections and cards fade in as you scroll to them.
+   Browsers that don't support this just show them normally. */
+@supports (animation-timeline: view()) {
+  main section,
+  .portfolio-card {
+    animation: reveal linear backwards;
+    animation-timeline: view();
+    animation-range: entry 0% entry 40%;
+  }
+}
+
+/* Turn animations off for people who prefer less movement */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+/* ===== Responsive layout ===== */
+@media (max-width: 850px) {
+  .topbar {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  nav {
+    justify-content: flex-start;
+    gap: 10px 20px;
+  }
+}
+
+@media (max-width: 700px) {
+  .hero {
+    min-height: 540px;
+    background-position: 58% center;
+  }
+
+  .topbar {
+    padding: 15px 20px;
+  }
+
+  .brand {
+    font-size: 19px;
+  }
+
+  nav {
+    gap: 5px 16px;
+  }
+
+  nav a {
+    font-size: 13px;
+  }
+
+  .hero-content {
+    padding: 75px 0 90px;
+  }
+
+  main {
+    padding: 22px 14px 36px;
+  }
+
+  section {
+    padding: 20px 18px;
+  }
+
+  .portfolio-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .app-image {
+    height: 360px;
+  }
+}
+</style>
+</head>
+<body>
+    <header id="home" class="hero">
+        <div class="topbar">
+            <a class="brand" href="#home">Shinrey B. Pagador</a>
+            <nav aria-label="Main navigation">
+                <a href="#home">Home</a>
+                <a href="#about">About Me</a>
+                <a href="#education">Education</a>
+                <a href="#skills">Skills</a>
+                <a href="#portfolio">Portfolio</a>
+                <a href="#certifications">Certifications</a>
+                <a href="#contact">Contact</a>
+            </nav>
+        </div>
+        <div class="hero-content">
+            <p class="hero-kicker">ONLINE PORTFOLIO | INFORMATION TECHNOLOGY</p>
+            <h1>Shinrey B. Pagador</h1>
+            <p class="tagline">Aspiring Network Support Technician</p>
+            <a class="hero-button" href="#portfolio">View My Projects</a>
+        </div>
+    </header>
+
+    <main>
+        <section id="about">
+            <h2>About Me</h2>
+            <p>I am a Bachelor of Science in Information Technology graduate of the University of Cebu with a solid
+                foundation in computer networking fundamentals and operating systems. I earned my TESDA National
+                Certificate II (NC II) in Computer System Servicing, where I was trained to install, configure, and
+                maintain computer systems and networks. I am interested in building a career in network and technical
+                support, and I am committed to dependable, accurate work and continuous learning.</p>
+        </section>
+
+        <section id="education">
+            <h2>Education</h2>
+            <div class="entry">
+                <h3>Bachelor of Science in Information Technology</h3>
+                <p class="detail">University of Cebu &mdash; Graduated: 2029</p>
+            </div>
+            <div class="entry">
+                <h3>Senior High School</h3>
+                <p class="detail">Mandaue City Comprehensive National High School &mdash; Graduated: 2025</p>
+            </div>
+            <div class="entry">
+                <h3>Junior High School</h3>
+                <p class="detail">Mandaue City Comprehensive National High School &mdash; Graduated: 2023</p>
+            </div>
+            <div class="entry">
+                <h3>Elementary</h3>
+                <p class="detail">Ibabao-Estancia Elementary School &mdash; Graduated: 2019</p>
+            </div>
+        </section>
+
+        <section id="skills">
+            <h2>Skills</h2>
+            <ul class="skills-list">
+                <li>Computer networking fundamentals</li>
+                <li>Operating systems</li>
+                <li>Installing and configuring computer systems and networks</li>
+                <li>Computer hardware maintenance</li>
+                <li>Technical support</li>
+            </ul>
+        </section>
+
+        <section id="portfolio">
+            <h2>Portfolio</h2>
+            <div class="portfolio-grid">
+                <article class="portfolio-card">
+                    <div class="portfolio-image website-image">
+                        <img src="CamotesWiki.png" alt="Camotes Island Wiki website homepage" />
+                    </div>
+                    <div class="portfolio-content">
+                        <h3>Camotes Island Wiki Site</h3>
+                        <p>An informational wiki website about Camotes Island, covering its tourist spots, history, and general
+                            information. I handled the site's page structure, content organization, and design.</p>
+                        <p class="detail">Technologies: HTML and CSS</p>
+                    </div>
+                </article>
+
+                <article class="portfolio-card">
+                    <div class="portfolio-image app-image">
+                        <img src="minicapstone.jpg" alt="LacKing class-based task tracker mobile application screen" />
+                    </div>
+                    <div class="portfolio-content">
+                        <h3>Lacking: A Class-Based Task Tracker and Performance Analyzer (Mini Capstone)</h3>
+                        <p>A mobile-based application co-developed to help a class track tasks and analyze student performance,
+                            giving instructors and students a clear view of progress. I contributed to the database design and
+                            front-end.</p>
+                        <p class="detail">Technologies: Dart</p>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <section id="certifications">
+            <h2>Certifications</h2>
+            <ul class="skills-list">
+                <li>TESDA National Certificate II (NC II) &mdash; Computer System Servicing</li>
+                <li>Web Design (WebDev) seminar &mdash; First Year</li>
+                <li>Basic Programming in Java seminar &mdash; First Year</li>
+            </ul>
+        </section>
+
+        <section id="contact">
+            <h2>Contact</h2>
+            <p>Email: <a href="mailto:pagadorshin@gmail.com">pagadorshin@gmail.com</a></p>
+            <p>Mobile: 09453816470</p>
+            <p><a class="btn" href="resume.pdf">Download Resume</a></p>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 Shinrey B. Pagador. All rights reserved.</p>
+    </footer>
+</body>
+</html>
